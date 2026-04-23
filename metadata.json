@@ -1,0 +1,6 @@
+{
+  "name": "公司週菜單管理系統",
+  "description": "管理公司每週菜單，支援 Excel 資料匯入、歷史查詢與菜色出現頻率統計。",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

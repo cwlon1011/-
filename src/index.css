@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --color-bento-bg: #F8FAFC;
+  --color-bento-card: #FFFFFF;
+  --color-bento-border: #F1F5F9;
+  
+  --color-brand-blue: #004795;
+  --color-brand-red: #C41E3A;
+  --color-brand-gray: #64748B;
+}
+
+@layer components {
+  .bento-card {
+    background: var(--color-bento-card);
+    border: 1px solid var(--color-bento-border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+body {
+  background-color: var(--color-bento-bg);
+  font-family: var(--font-sans);
+}

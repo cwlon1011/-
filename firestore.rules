@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email == "cwlon1011@gmail.com" && request.auth.token.email_verified == true;
+    }
+
+    function isValidMenu(menu) {
+      return menu.weekId is string && menu.weekId.size() <= 100
+        && menu.items is list
+        && menu.createdAt is timestamp;
+    }
+
+    match /menus/{menuId} {
+      // Allow public read access
+      allow read: if true;
+      // Writing (create, update, delete) restricted to admin only
+      allow create: if isAdmin() && isValidMenu(request.resource.data);
+      allow update: if isAdmin() && isValidMenu(request.resource.data);
+      allow delete: if isAdmin();
+    }
+  }
+}

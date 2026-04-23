@@ -1,0 +1,24 @@
+{
+  "entities": {
+    "WeeklyMenu": {
+      "title": "Weekly Menu",
+      "description": "Records of a company's weekly menu.",
+      "type": "object",
+      "properties": {
+        "weekId": { "type": "string", "description": "Format: YYYY-WW (Year and Week number)" },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "items": { "type": "array", "description": "List of dishes for the week" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["weekId", "startDate", "endDate", "items", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/menus/{menuId}": {
+      "schema": "WeeklyMenu",
+      "description": "Collection of weekly menus."
+    }
+  }
+}
